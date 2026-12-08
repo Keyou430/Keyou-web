@@ -124,28 +124,36 @@ export default function HeroSpotlight({
     const alt = altRef.current;
     if (!surface || !alt) return;
 
-    const isTouch =
-      window.matchMedia('(hover: none), (pointer: coarse)').matches ||
-      'ontouchstart' in window ||
-      navigator.maxTouchPoints > 0;
-
+    const isTouchOnly = !window.matchMedia('(any-hover: hover)').matches;
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    if (isTouch || prefersReducedMotion) {
+    if (isTouchOnly || prefersReducedMotion) {
       alt.style.display = 'none';
       return;
     }
 
+    alt.style.display = '';
+
     const state = stateRef.current;
 
-    const onMove = (e: MouseEvent) => {
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerType === 'touch') return;
       const rect = surface.getBoundingClientRect();
-      state.targetX = e.clientX - rect.left;
-      state.targetY = e.clientY - rect.top;
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      if (!state.isInside) {
+        state.isInside = true;
+        for (let i = 0; i < TRAIL_LEN; i++) {
+          state.trail[i] = { x, y };
+        }
+      }
+      state.targetX = x;
+      state.targetY = y;
       kick();
     };
 
-    const onEnter = (e: MouseEvent) => {
+    const onEnter = (e: PointerEvent) => {
+      if (e.pointerType === 'touch') return;
       const rect = surface.getBoundingClientRect();
       const x = e.clientX - rect.left;
       const y = e.clientY - rect.top;
@@ -158,7 +166,8 @@ export default function HeroSpotlight({
       kick();
     };
 
-    const onLeave = (e: MouseEvent) => {
+    const onLeave = (e: PointerEvent) => {
+      if (e.pointerType === 'touch') return;
       const rect = surface.getBoundingClientRect();
       const x = e.clientX - rect.left;
       const y = e.clientY - rect.top;
@@ -174,14 +183,14 @@ export default function HeroSpotlight({
       kick();
     };
 
-    surface.addEventListener('mousemove', onMove, { passive: true });
-    surface.addEventListener('mouseenter', onEnter, { passive: true });
-    surface.addEventListener('mouseleave', onLeave, { passive: true });
+    surface.addEventListener('pointermove', onMove, { passive: true });
+    surface.addEventListener('pointerenter', onEnter, { passive: true });
+    surface.addEventListener('pointerleave', onLeave, { passive: true });
 
     return () => {
-      surface.removeEventListener('mousemove', onMove);
-      surface.removeEventListener('mouseenter', onEnter);
-      surface.removeEventListener('mouseleave', onLeave);
+      surface.removeEventListener('pointermove', onMove);
+      surface.removeEventListener('pointerenter', onEnter);
+      surface.removeEventListener('pointerleave', onLeave);
       if (state.animationId) {
         cancelAnimationFrame(state.animationId);
         state.animationId = 0;
