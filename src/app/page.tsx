@@ -1,4 +1,5 @@
 import { projects } from '@/data/projects';
+import { skillGroups } from '@/data/skills';
 import ProjectCard from '@/components/ProjectCard';
 import RainbowDivider from '@/components/RainbowDivider';
 import RainbowOrbs from '@/components/RainbowOrbs';
@@ -62,33 +63,35 @@ export default function Home() {
         <h2 className="section-title-rainbow font-sans text-[clamp(1.75rem,3.5vw,2.25rem)] font-bold text-gradient tracking-[-0.02em]">
           专业技能
         </h2>
-        <div className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-          {[
-            { name: '51 单片机', level: '熟练' },
-            { name: 'STM32', level: '熟练' },
-            { name: 'C 语言', level: '主力' },
-            { name: 'EDA 原理图设计', level: '熟练' },
-            { name: 'NI Multisim', level: '日常' },
-            { name: '立创 EDA', level: '日常' },
-            { name: '硬件焊接', level: '日常' },
-            { name: '示波器 / 万用表', level: '日常' },
-            { name: 'Keil MDK', level: '主力' },
-            { name: 'Node.js', level: '实践' },
-            { name: 'Express', level: '实践' },
-            { name: 'Python', level: '基础' },
-            { name: 'Matlab', level: '基础' },
-            { name: 'Vibe Coding', level: '实践' },
-          ].map((tech) => (
-            <div
-              key={tech.name}
-              className="glass-sm p-4 flex items-center justify-between gap-2 transition-all duration-300 hover:bg-white/[0.05] hover:border-white/[0.1]"
-            >
-              <span className="font-sans text-[13px] text-foreground">
-                {tech.name}
-              </span>
-              <span className="font-sans text-[11px] text-dim/70 tracking-wide">
-                {tech.level}
-              </span>
+        <div className="mt-12 space-y-10">
+          {skillGroups.map((group) => (
+            <div key={group.id}>
+              <div className="mb-4 flex items-baseline justify-between gap-4 border-b border-white/[0.06] pb-2.5">
+                <h3 className="font-sans text-[15px] font-medium tracking-[-0.01em] text-foreground/90">
+                  {group.title}
+                </h3>
+                <span className="font-sans text-[11px] uppercase tracking-[0.16em] text-dim/45">
+                  {group.enTitle}
+                </span>
+              </div>
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+                {group.items.map((tech) => (
+                  <div
+                    key={tech.name}
+                    className="glass-sm p-4 flex items-center justify-between gap-2 transition-all duration-300 hover:bg-white/[0.05] hover:border-white/[0.1]"
+                  >
+                    <span
+                      title={tech.name}
+                      className="truncate font-sans text-[13px] text-foreground"
+                    >
+                      {tech.name}
+                    </span>
+                    <span className="shrink-0 font-sans text-[11px] text-dim/70 tracking-wide">
+                      {tech.level}
+                    </span>
+                  </div>
+                ))}
+              </div>
             </div>
           ))}
         </div>
