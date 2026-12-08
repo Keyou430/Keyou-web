@@ -212,6 +212,89 @@
       "githubUrl": "https://github.com/Keyou430/worldquant-alpha",
       "demoUrl": null,
       "sourcePath": null
+    },
+    {
+      "id": "fire-service",
+      "name": "消防安全专区独立服务",
+      "description": "面向政企与数管接入场景的消防安全专区独立全栈服务。包含 Vue 3 管理后台、FastAPI 后端与异步 Worker、微信小程序分包及自动化部署模板，覆盖宣导发布、天气预警、图纸管理与消息通知闭环。",
+      "longDescription": "面向消防安全业务边界独立抽离的全栈服务体系，包含管理前端、后端 API、后台 Worker、数据库迁移脚本、Nginx/systemd 部署模板以及微信小程序消防分包接入包。\n\n核心业务能力包括：文章草稿与资讯/固定宣导的立即/预约发布与撤回、楼层图纸历史管理、基于单位与权限过滤的操作审计日志、天气凭据配置与预警生成资讯草稿并关联宣导，以及对接“邑邑”通知渠道的自动同步、人工核对与文字/单附件图文及视频排版发送机制。\n\n技术架构上，前端管理后台基于 Vue 3 + TypeScript 构建并配备组件测试，后端采用 Python 3.12 + FastAPI + SQLAlchemy/Alembic 驱动并拆分独立 Worker，配合安全门禁与上游数管可信身份/权威权限集成，同时提供小程序隔离回归测试与自动化交付打包工具链。",
+      "category": "Full-Stack Development",
+      "techStack": [
+        "Python",
+        "FastAPI",
+        "Vue 3",
+        "TypeScript",
+        "SQLAlchemy",
+        "微信小程序"
+      ],
+      "status": "deployed",
+      "projectStatus": "completed",
+      "highlights": [
+        "全栈独立服务架构：Vue 3 管理端 + FastAPI 后端 + 异步 Worker + 微信小程序分包",
+        "完整的宣导内容发布流：支持草稿、预约发布、撤回、楼层图纸历史与按权限过滤的操作审计",
+        "集成天气监测与预警转草稿能力，联动上游“邑邑”通知通道实现自动同步与人工核对发送",
+        "内置安全门禁与可信身份/权威权限接入契约，配套 Alembic 数据迁移与 Nginx/systemd 部署模板",
+        "配备后端 pytest、前端组件测试及小程序隔离回归测试，支持一键生成带 SHA-256 清单的交付包"
+      ],
+      "githubUrl": "https://github.com/Keyou430/fire-service",
+      "demoUrl": null,
+      "sourcePath": null
+    },
+    {
+      "id": "video-remix-ai-assistant",
+      "name": "视频二创 AI 助手",
+      "description": "面向新媒体团队的 Windows 桌面端 AI 创作助手。基于 Electron + React + TypeScript 构建，集成热点榜单聚合、视频文案提取、企业知识库、分镜脚本二创、小红书图文策划与多模型生图及远程账号授权管理。",
+      "longDescription": "面向企业新媒体团队打造的 Windows 桌面端 AI 内容创作工具（v2.0.10），覆盖从热点发现、视频/图文拆解到二创脚本与配图导出的全流程工作流。\n\n核心功能模块包括：视频内容提取与结合行业标签/企业知识库的分镜脚本二创；小红书图文原帖解析、行业关联分析、分页策划与连续生图及逐图精修；整合抖音、微博、知乎、小红书、今日头条等平台的行业热点聚合与推荐；本地历史记录与企业知识库管理（支持 PDF/Word 解析）；以及独立部署的远程授权与多账号管理服务。\n\n技术实现上，采用 Electron + React 18 + Vite + TypeScript + Tailwind CSS + Zustand 构建跨进程桌面应用，本地采用 SQLite（sql.js / better-sqlite3）存储业务数据，API 密钥通过主进程系统安全存储加密保护不落盘前端。支持对接 OpenAI 兼容文字模型及多种内容提取与异步生图接口，并配备 NSIS 安装包构建与打包冒烟回归测试。",
+      "category": "AI Automation",
+      "techStack": [
+        "Electron",
+        "TypeScript",
+        "React",
+        "Vite",
+        "Tailwind CSS",
+        "OpenAI API",
+        "SQLite"
+      ],
+      "status": "deployed",
+      "projectStatus": "completed",
+      "highlights": [
+        "全流程新媒体 AI 工作台：视频提取与脚本二创、小红书图文策划与多模型连续生图",
+        "内置行业热点聚合与智能推荐，支持 20 分钟缓存策略与平台筛选并一键转入二创",
+        "支持企业知识库（PDF/Word 解析）与本地历史沉淀，结合业务背景生成贴合行业的内容",
+        "主进程系统级安全加密存储 API 密钥，配套远程授权服务与管理员多账号管控体系",
+        "支持 Windows NSIS 安装包自动打包与隔离数据的桌面端/安装器冒烟回归验证"
+      ],
+      "githubUrl": "https://github.com/Keyou430/-AI-",
+      "demoUrl": null,
+      "sourcePath": null
+    },
+    {
+      "id": "chaindesk",
+      "name": "Chaindesk（OmniProxy 全能双核代理客户端）",
+      "description": "跨平台全能双核融合链式代理客户端（Desktop & Android / Android TV）。融合 Mihomo 规则路由与 Xray-core 抗审查传输，基于 Go 统一核心、Tauri 2 + Rust + React 19 桌面端及 Kotlin + Jetpack Compose 安卓端构建。",
+      "longDescription": "Chaindesk（OmniProxy）是一款面向 Desktop、Android 手机与 Android TV 的全平台双核融合链式代理工程，深度融合 Mihomo 的规则路由与策略组生态、Xray-core 的抗 DPI 传输能力以及代数隔离会话、预检放行与防泄漏状态机。\n\n项目采用清晰的三端分层架构：\n• Go 统一核心层（core/）：实现全格式订阅解析、15+ 协议 URI 导入导出、纯 Go 离线二维码编解码、Xray 抗审查出站构建、单跳/多跳（1..N 跳）及 Xray+Mihomo 自动双核级联编译、无入站真连接测速、流媒体/AI 解锁预检，以及基于 Argon2id + AES-256-GCM 的 WebDAV 加密跨端同步。\n• 桌面端（desktop/）：基于 Tauri 2 + Rust + React 19 构建 Simple/Pro 双模界面，具备 Windows JobObject 防孤儿进程控制、sing-tun + wintun.dll 哈希校验、Merge/JS 脚本增强管线、独立沙盒预检以及跨平台凭据安全存储。\n• 安卓端（android/）：基于 Kotlin + Jetpack Compose + C-JNI 实现独立核心守护进程、sing-tun/hev-socks5-tunnel 双 TUN 栈切换、分应用代理、Root TProxy 及 Android TV 横屏 D-Pad 适配与局域网配对同步。\n\n工程体系完备，包含跨五平台交叉编译、SHA-256 运行时资产校验、PE 静态审计、16KiB ELF 对齐校验及 Ed25519/Minisign 发布清单签名等自动化构建与验证脚本。",
+      "category": "Full-Stack Development",
+      "techStack": [
+        "Rust",
+        "Go",
+        "Tauri 2",
+        "TypeScript",
+        "React 19",
+        "Kotlin",
+        "Jetpack Compose"
+      ],
+      "status": "deployed",
+      "projectStatus": "completed",
+      "highlights": [
+        "双核融合与多跳链式代理：Go 统一核心自动编排单跳、1..N 跳及 Xray + Mihomo 混合级联",
+        "跨全平台原生体验：Tauri 2 + Rust + React 19 桌面端与 Kotlin + Jetpack Compose 安卓/TV 端",
+        "高可靠性会话与安全设计：独立沙盒解锁预检、防泄漏状态机、Windows JobObject 防孤儿进程及系统凭据保护",
+        "内置 Argon2id + AES-256-GCM 跨端加密 WebDAV 同步、纯 Go 离线二维码与流媒体/AI 解锁检测",
+        "完整工程化交付管线：五平台交叉编译、SHA-256 资产校验、Ed25519 发布签名与自动化测试矩阵"
+      ],
+      "githubUrl": "https://github.com/Keyou430/Chaindesk",
+      "demoUrl": null,
+      "sourcePath": null
     }
   ]
 }
