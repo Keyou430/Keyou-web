@@ -3,11 +3,12 @@
 import { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 
-const WORD_LIST = ['嵌入式开发', '硬件工程', 'AI Automation', 'Vibe Coding', '全栈实践'];
+const WORD_LIST = ['全栈开发', '跨端与系统', 'AI 自动化', '嵌入式硬件', 'Vibe Coding'];
 
 const NAV_ITEMS = [
   { href: '/#projects', label: '作品' },
   { href: '/#stack', label: '技术栈' },
+  { href: '/#experience', label: '经历' },
   { href: '/#contact', label: '联系' },
 ];
 

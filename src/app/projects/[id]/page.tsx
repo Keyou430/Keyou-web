@@ -1,8 +1,9 @@
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
+import Image from 'next/image';
+import Link from 'next/link';
 import { projects } from '@/data/projects';
 import Badge from '@/components/Badge';
-import Link from 'next/link';
 
 interface Props {
   params: { id: string };
@@ -30,11 +31,15 @@ const STATUS_MAP: Record<string, { label: string; color: string }> = {
 
 export default function ProjectDetail({ params }: Props) {
   const { id } = params;
-  const project = projects.find((p) => p.id === id);
+  const currentIndex = projects.findIndex((p) => p.id === id);
 
-  if (!project) notFound();
+  if (currentIndex === -1) notFound();
 
+  const project = projects[currentIndex];
+  const prevProject = currentIndex > 0 ? projects[currentIndex - 1] : null;
+  const nextProject = currentIndex < projects.length - 1 ? projects[currentIndex + 1] : null;
   const status = STATUS_MAP[project.status];
+  const hasMeta = Boolean(project.period || project.role || project.platform);
 
   return (
     <article className="relative-z py-20 max-w-3xl mx-auto animate-fade-in">
@@ -71,32 +76,95 @@ export default function ProjectDetail({ params }: Props) {
         </p>
 
         {/* Action buttons */}
-        <div className="mt-8 flex flex-wrap gap-3">
-          {project.githubUrl && (
-            <a
-              href={project.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-glow text-sm"
-            >
-              查看源码
-            </a>
-          )}
-          {project.demoUrl && (
-            <a
-              href={project.demoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-ghost text-sm"
-            >
-              在线演示
-            </a>
-          )}
-        </div>
+        {(project.githubUrl || project.demoUrl) && (
+          <div className="mt-8 flex flex-wrap gap-3">
+            {project.githubUrl && (
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-glow text-sm"
+              >
+                查看源码
+              </a>
+            )}
+            {project.demoUrl && (
+              <a
+                href={project.demoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-ghost text-sm"
+              >
+                在线演示
+              </a>
+            )}
+          </div>
+        )}
+
+        {/* Key metadata bar */}
+        {hasMeta && (
+          <div className="mt-8 grid grid-cols-1 gap-4 glass-sm p-5 sm:grid-cols-3">
+            {project.period && (
+              <div>
+                <p className="font-sans text-[11px] uppercase tracking-[0.14em] text-dim/55">
+                  时间周期
+                </p>
+                <p className="mt-1 font-mono text-[13px] text-foreground">
+                  {project.period}
+                </p>
+              </div>
+            )}
+            {project.role && (
+              <div>
+                <p className="font-sans text-[11px] uppercase tracking-[0.14em] text-dim/55">
+                  担任角色
+                </p>
+                <p className="mt-1 font-sans text-[13px] text-foreground">
+                  {project.role}
+                </p>
+              </div>
+            )}
+            {project.platform && (
+              <div>
+                <p className="font-sans text-[11px] uppercase tracking-[0.14em] text-dim/55">
+                  项目形态
+                </p>
+                <p className="mt-1 font-sans text-[13px] text-foreground">
+                  {project.platform}
+                </p>
+              </div>
+            )}
+          </div>
+        )}
       </header>
 
       {/* Divider */}
       <div className="border-t border-white/[0.04] mb-12" />
+
+      {/* Screenshots gallery (when images exist) */}
+      {project.images && project.images.length > 0 && (
+        <section className="mb-12">
+          <h2 className="font-sans text-lg font-semibold text-foreground mb-5 tracking-[-0.01em]">
+            项目截图
+          </h2>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {project.images.map((src, idx) => (
+              <div
+                key={`${src}-${idx}`}
+                className="glass relative aspect-video overflow-hidden"
+              >
+                <Image
+                  src={src}
+                  alt={`${project.title} 截图 ${idx + 1}`}
+                  fill
+                  unoptimized
+                  className="object-cover"
+                />
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Tech stack */}
       <section className="mb-12">
@@ -137,8 +205,42 @@ export default function ProjectDetail({ params }: Props) {
         </div>
       </section>
 
-      {/* Bottom nav */}
-      <div className="border-t border-white/[0.04] pt-10 mt-16">
+      {/* Prev / Next navigation & Bottom back link */}
+      <div className="border-t border-white/[0.06] pt-10 mt-16 space-y-8">
+        {(prevProject || nextProject) && (
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {prevProject ? (
+              <Link
+                href={`/projects/${prevProject.id}`}
+                className="glass-sm group p-5 no-underline transition-all duration-300 hover:bg-white/[0.05] hover:border-white/[0.1]"
+              >
+                <p className="font-sans text-[11px] uppercase tracking-[0.14em] text-dim/55">
+                  ← 上一个项目（较新）
+                </p>
+                <p className="mt-2 truncate font-sans text-[15px] font-medium text-foreground transition-colors group-hover:text-accent">
+                  {prevProject.title}
+                </p>
+              </Link>
+            ) : (
+              <div className="hidden sm:block" />
+            )}
+
+            {nextProject && (
+              <Link
+                href={`/projects/${nextProject.id}`}
+                className="glass-sm group p-5 text-left sm:text-right no-underline transition-all duration-300 hover:bg-white/[0.05] hover:border-white/[0.1]"
+              >
+                <p className="font-sans text-[11px] uppercase tracking-[0.14em] text-dim/55">
+                  下一个项目（较早） →
+                </p>
+                <p className="mt-2 truncate font-sans text-[15px] font-medium text-foreground transition-colors group-hover:text-accent">
+                  {nextProject.title}
+                </p>
+              </Link>
+            )}
+          </div>
+        )}
+
         <Link
           href="/#projects"
           className="inline-flex items-center gap-1.5 font-sans text-[13px] text-accent hover:text-accent-cyan transition-colors duration-200"

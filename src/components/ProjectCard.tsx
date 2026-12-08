@@ -41,6 +41,11 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
             <span className="font-sans text-[11px] uppercase tracking-[0.18em] text-dim/50">
               {project.category}
             </span>
+            {project.period && (
+              <span className="font-mono text-[11px] text-dim/40">
+                {project.period}
+              </span>
+            )}
             <span className="font-sans text-[11px] text-dim/35">
               {statusLabel[project.status]}
             </span>
