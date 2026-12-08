@@ -101,15 +101,15 @@ export default function ProjectsSection({ projects }: ProjectsSectionProps) {
               </div>
 
               <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-                {featuredProjects.map((project) => (
+                {featuredProjects.map((project, idx) => (
                   <Link
                     key={project.id}
                     href={`/projects/${project.id}`}
                     className="glass group flex flex-col overflow-hidden no-underline transition-all duration-300 hover:border-white/[0.14] hover:bg-white/[0.05]"
                   >
-                    {/* 封面 / 截图预留位 */}
-                    <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-white/[0.06] bg-[#0e111a]">
-                      {project.images?.[0] ? (
+                    {/* 顶部图片（仅真实存在时渲染）或微妙渐变光条 */}
+                    {project.images?.[0] ? (
+                      <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-white/[0.06] bg-[#0e111a]">
                         <Image
                           src={project.images[0]}
                           alt={project.title}
@@ -117,77 +117,77 @@ export default function ProjectsSection({ projects }: ProjectsSectionProps) {
                           unoptimized
                           className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                         />
-                      ) : (
-                        <div className="relative flex h-full w-full flex-col justify-between p-4 bg-grid-pattern bg-grid">
-                          <div
-                            className="pointer-events-none absolute inset-0"
-                            style={{
-                              background:
-                                'radial-gradient(circle at 80% 20%, rgba(41, 151, 255, 0.14), transparent 65%)',
-                            }}
-                          />
-                          <div className="relative flex items-center justify-between gap-2">
-                            <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-accent/80">
-                              {project.category}
-                            </span>
-                            {project.period && (
-                              <span className="font-mono text-[10px] text-dim/60">
-                                {project.period}
-                              </span>
-                            )}
-                          </div>
-                          <div className="relative flex flex-wrap gap-1.5">
-                            {project.platform && (
-                              <span className="rounded-md border border-white/[0.08] bg-white/[0.04] px-2 py-0.5 font-sans text-[10px] text-muted/85">
-                                {project.platform}
-                              </span>
-                            )}
-                            {project.techStack.slice(0, 2).map((t) => (
-                              <span
-                                key={t}
-                                className="rounded-md border border-accent/20 bg-accent/[0.08] px-2 py-0.5 font-mono text-[10px] text-accent-cyan/85"
-                              >
-                                {t}
-                              </span>
-                            ))}
-                          </div>
-                        </div>
-                      )}
-                    </div>
+                      </div>
+                    ) : (
+                      <div
+                        className="h-[2px] w-full bg-gradient-to-r from-accent-cyan/50 via-accent/70 to-transparent opacity-60 transition-opacity duration-300 group-hover:opacity-100"
+                        aria-hidden="true"
+                      />
+                    )}
 
                     {/* 内容区 */}
                     <div className="flex flex-1 flex-col p-5">
-                      <div className="flex items-center justify-between gap-2 text-[11px] text-dim/60">
-                        <span>{project.category}</span>
+                      <div className="flex items-center justify-between gap-2 text-[11px] text-dim/65">
+                        <span className="flex items-center gap-1.5">
+                          <span className="font-mono text-dim/45">
+                            {String(idx + 1).padStart(2, '0')}
+                          </span>
+                          <span>·</span>
+                          <span>{project.category}</span>
+                        </span>
                         {project.period && (
-                          <span className="font-mono text-[10px]">{project.period}</span>
+                          <span className="font-mono text-[10px] text-dim/55">
+                            {project.period}
+                          </span>
                         )}
                       </div>
 
-                      <h4 className="mt-2.5 font-sans text-[17px] font-semibold tracking-[-0.015em] text-foreground transition-colors duration-200 group-hover:text-accent line-clamp-2">
+                      <h4 className="mt-3 font-sans text-[18px] font-semibold leading-snug tracking-[-0.015em] text-foreground transition-colors duration-200 group-hover:text-accent">
                         {project.title}
                       </h4>
 
-                      <p className="mt-2.5 flex-1 text-[13px] leading-[1.65] text-muted/70 line-clamp-2">
+                      {project.platform && (
+                        <p className="mt-1 truncate font-sans text-[12px] text-accent/75">
+                          {project.platform}
+                        </p>
+                      )}
+
+                      <p className="mt-3 text-[13px] leading-[1.65] text-muted/80 line-clamp-3">
                         {project.description}
                       </p>
 
-                      <div className="mt-4 flex flex-wrap gap-1.5">
-                        {project.techStack.slice(0, 3).map((t) => (
-                          <span
-                            key={t}
-                            className="rounded-full border border-white/[0.06] px-2.5 py-0.5 font-sans text-[10px] text-dim/60"
-                          >
-                            {t}
-                          </span>
-                        ))}
-                      </div>
+                      {project.highlights.length > 0 && (
+                        <ul className="mt-4 space-y-2 border-t border-white/[0.05] pt-3.5">
+                          {project.highlights.slice(0, 2).map((item, hIdx) => (
+                            <li
+                              key={hIdx}
+                              className="flex items-start gap-2 text-[12px] leading-[1.55] text-dim/90"
+                            >
+                              <span className="mt-[6px] h-1 w-1 shrink-0 rounded-full bg-accent/70" />
+                              <span className="line-clamp-2">{item}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
 
-                      <div className="mt-5 flex items-center justify-between border-t border-white/[0.05] pt-3.5 text-[12px] text-muted/75 transition-colors duration-200 group-hover:text-accent">
-                        <span>查看详情</span>
-                        <span className="transition-transform duration-200 group-hover:translate-x-1">
-                          →
-                        </span>
+                      <div className="mt-auto pt-5">
+                        <div className="flex flex-wrap gap-1.5">
+                          {project.techStack.slice(0, 4).map((t) => (
+                            <span
+                              key={t}
+                              className="rounded-full border border-white/[0.06] bg-white/[0.02] px-2.5 py-0.5 font-sans text-[10px] text-dim/75"
+                            >
+                              {t}
+                            </span>
+                          ))}
+                        </div>
+
+                        <div className="mt-4 flex items-center justify-between border-t border-white/[0.05] pt-3.5 text-[12px] text-muted/75 transition-colors duration-200 group-hover:text-accent">
+                          <span>查看详情</span>
+                          <span className="transition-transform duration-200 group-hover:translate-x-1">
+                            →
+                          </span>
+                        </div>
                       </div>
                     </div>
                   </Link>

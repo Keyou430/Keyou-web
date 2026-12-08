@@ -67,7 +67,7 @@ export default function RootLayout({
       <body>
         <MouseGlow />
         <Navbar />
-        <main className="relative-z mx-auto max-w-5xl px-6 pb-24">
+        <main className="relative-z mx-auto max-w-5xl px-6 pb-12">
           {children}
         </main>
         <footer className="relative-z border-t border-white/[0.06] py-14 font-sans text-xs text-dim">

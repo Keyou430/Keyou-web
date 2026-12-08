@@ -14,7 +14,7 @@ export default function Home() {
       <RainbowOrbs />
 
       {/* ====== Hero ====== */}
-      <section className="relative-z flex min-h-[58vh] flex-col justify-center pt-14 pb-12 animate-fade-in">
+      <section className="relative-z flex flex-col justify-center pt-12 pb-8 animate-fade-in">
         <p className="section-label">关于</p>
         <HeroSpotlight
           titleZh={
@@ -65,10 +65,10 @@ export default function Home() {
         </div>
       </section>
 
-      <RainbowDivider className="!my-10" />
+      <RainbowDivider />
 
       {/* ====== Projects ====== */}
-      <section id="projects" className="relative-z py-20">
+      <section id="projects" className="relative-z py-12">
         <p className="section-label">作品</p>
         <h2 className="section-title-rainbow font-sans text-[clamp(1.75rem,3.5vw,2.25rem)] font-bold text-gradient tracking-[-0.02em]">
           项目经历
@@ -79,7 +79,7 @@ export default function Home() {
       <RainbowDivider />
 
       {/* ====== Tech Stack ====== */}
-      <section id="stack" className="relative-z py-24 animate-slide-up">
+      <section id="stack" className="relative-z py-12 animate-slide-up">
         <p className="section-label">技术栈</p>
         <h2 className="section-title-rainbow font-sans text-[clamp(1.75rem,3.5vw,2.25rem)] font-bold text-gradient tracking-[-0.02em]">
           专业技能
@@ -132,7 +132,7 @@ export default function Home() {
       <RainbowDivider />
 
       {/* ====== Experience ====== */}
-      <section id="experience" className="relative-z py-24 animate-slide-up">
+      <section id="experience" className="relative-z py-12 animate-slide-up">
         <p className="section-label">履历</p>
         <h2 className="section-title-rainbow font-sans text-[clamp(1.75rem,3.5vw,2.25rem)] font-bold text-gradient tracking-[-0.02em]">
           个人经历
@@ -179,7 +179,7 @@ export default function Home() {
       <RainbowDivider />
 
       {/* ====== Contact ====== */}
-      <section id="contact" className="relative-z py-24 animate-slide-up">
+      <section id="contact" className="relative-z pt-12 pb-10 animate-slide-up">
         <p className="section-label">联系</p>
         <h2 className="section-title-rainbow font-sans text-[clamp(1.75rem,3.5vw,2.25rem)] font-bold text-gradient tracking-[-0.02em]">
           联系我
@@ -202,7 +202,7 @@ export default function Home() {
         </div>
       </section>
 
-      <RainbowDivider strong className="mt-20 !mb-0" />
+      <RainbowDivider strong className="mt-6 !mb-0" />
     </>
   );
 }
