@@ -76,7 +76,7 @@ function extractProjectInfo(sourcePath) {
     name: path.basename(sourcePath),
     description: '',
     techStack: [],
-    category: 'Full-Stack Development',
+    category: '全栈与跨端',
     projectStatus: 'completed',
     highlights: [],
   };
@@ -164,7 +164,7 @@ function extractProjectInfo(sourcePath) {
   }
   if (extensions.has('.py')) {
     if (!info.techStack.includes('Python')) info.techStack.push('Python');
-    if (info.category === 'Full-Stack Development') info.category = 'AI Automation';
+    if (info.category === '全栈与跨端') info.category = 'AI 自动化';
   }
   if (extensions.has('.ts') || extensions.has('.tsx')) {
     if (!info.techStack.includes('TypeScript')) info.techStack.push('TypeScript');
@@ -208,28 +208,50 @@ function generateProjectsTs(projects) {
 
   const projectEntries = deployed.map(p => {
     const escapeStr = (s) => (s || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\n/g, '\\n');
+    const optionalFields = [
+      p.period ? `\n    period: '${escapeStr(p.period)}',` : '',
+      p.role ? `\n    role: '${escapeStr(p.role)}',` : '',
+      p.platform ? `\n    platform: '${escapeStr(p.platform)}',` : '',
+      p.featured ? `\n    featured: true,` : '',
+      p.githubUrl ? `\n    githubUrl: '${escapeStr(p.githubUrl)}',` : '',
+      p.demoUrl ? `\n    demoUrl: '${escapeStr(p.demoUrl)}',` : '',
+      Array.isArray(p.images) && p.images.length > 0
+        ? `\n    images: [${p.images.map(img => `'${escapeStr(img)}'`).join(', ')}],`
+        : '',
+    ].join('');
 
     return `  {
     id: '${p.id}',
     title: '${escapeStr(p.name)}',
     description: '${escapeStr(p.description)}',
     longDescription: '${escapeStr(p.longDescription || p.description)}',
-    category: '${p.category || 'Full-Stack Development'}',
+    category: '${p.category || '全栈与跨端'}',
     techStack: [${(p.techStack || []).map(t => `'${escapeStr(t)}'`).join(', ')}],
     status: '${p.projectStatus || 'completed'}',
-    highlights: [${(p.highlights || []).map(h => `'${escapeStr(h)}'`).join(', ')}],${p.githubUrl ? `\n    githubUrl: '${p.githubUrl}',` : ''}${p.demoUrl ? `\n    demoUrl: '${p.demoUrl}',` : ''}
+    highlights: [${(p.highlights || []).map(h => `'${escapeStr(h)}'`).join(', ')}],${optionalFields}
   }`;
   });
 
-  return `export interface Project {
+  return `export type ProjectCategory =
+  | '全栈与跨端'
+  | 'AI 自动化'
+  | '数据与量化'
+  | '嵌入式开发'
+  | '硬件工程';
+
+export interface Project {
   id: string;
   title: string;
   description: string;
   longDescription: string;
-  category: '嵌入式开发' | '硬件工程' | 'AI Automation' | 'Full-Stack Development';
+  category: ProjectCategory;
   techStack: string[];
   status: 'completed' | 'in-progress' | 'planned';
   highlights: string[];
+  period?: string;
+  role?: string;
+  platform?: string;
+  featured?: boolean;
   githubUrl?: string;
   demoUrl?: string;
   images?: string[];
