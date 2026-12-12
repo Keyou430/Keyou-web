@@ -110,6 +110,13 @@ npm run deploy
 | `demoUrl` | 否 | 在线演示地址 |
 | `sourcePath` | 否 | 本地项目源码路径（有值时触发自动部署流程） |
 
+### 作品展示与验证
+
+- 在 `projects-config.json` 中设置 `featured: true`，第一项精选作品占据主位。截图放到 `public/showcase/`，在 `images` 中填入以 `/showcase/` 开头的路径。第一张用于首页，详情页展示全部原图。
+- 三张精选截图分别取自 [消防管理后台](https://github.com/Keyou430/fire-service/tree/HEAD/admin-web)、[Chaindesk 工作区](https://github.com/Keyou430/Chaindesk/blob/HEAD/desktop/src/pages/omni-studio.tsx) 和 [视频助手](https://github.com/Keyou430/-AI-/tree/HEAD/src)。截图使用演示数据，未连接生产服务。
+- 运行 `npm run sync:projects` 更新数据，再运行 `npm run build`。开发手记按空行分段，对应标题在 `src/app/projects/[id]/page.tsx` 的 `caseHeadings` 中维护。
+- 检查桌面端光标移到姓名中央时能读到完整英文，移开恢复中文。选中 AI 自动化后打开详情，刷新并返回，确认原分类仍然选中。用 320px 和 390px 宽度展开所有技能，确认名称完整且页面没有横向滚动。
+
 ### 自动提取逻辑
 
 脚本会从以下来源自动提取项目信息：

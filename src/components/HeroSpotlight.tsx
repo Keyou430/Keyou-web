@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useRef } from 'react';
 
 const TRAIL_LEN = 6;
-const RADIUS = 200;
+// 最大字号下也要覆盖整行中英文，避免光标居中时两侧残留中文字。
+const RADIUS = 285;
 const SEGS = 24;
 const PATTERN_ROWS = 10;
 const PATTERN_COLS = 18;
@@ -103,8 +104,7 @@ export default function HeroSpotlight({
 
     const settled =
       Math.abs(state.targetX - tail.x) <= 1 &&
-      Math.abs(state.targetY - tail.y) <= 1 &&
-      !state.isInside;
+      Math.abs(state.targetY - tail.y) <= 1;
 
     if (settled) {
       state.animationId = 0;
@@ -210,7 +210,7 @@ export default function HeroSpotlight({
         aria-hidden="true"
       >
         <PatternGrid variant="alt" />
-        <h1 className="hero-spotlight__title hero-spotlight__title--alt">{titleEn}</h1>
+        <span lang="en" className="hero-spotlight__title hero-spotlight__title--alt">{titleEn}</span>
         <span className="hero-spotlight__label">{label}</span>
       </div>
     </div>

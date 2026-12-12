@@ -14,7 +14,7 @@ export const experiences: ExperienceItem[] = [
     title: '全栈、跨端与 AI 应用工程实践',
     tag: '个人工程项目',
     summary:
-      '结合 Vibe Coding 工作流独立完成多项从零到一的工程交付，涵盖 Web 全栈服务、Windows 桌面软件、Android 客户端以及 AI 自动化工作流。',
+      '我用 AI 辅助编程，负责把需求拆成具体的功能，并通过组件测试、接口测试和安装验证检查交付结果。',
     highlights: [
       '独立交付消防安全专区（Vue 3 + FastAPI + 微信小程序）、Chaindesk 双核客户端（Go + Rust + Kotlin）与视频二创 AI 助手（Electron + React）',
       '构建并持续维护个人作品集与配置驱动自动化同步流程，积累 CI/CD 与工程化验收经验',

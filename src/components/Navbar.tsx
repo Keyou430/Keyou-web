@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 
-const WORD_LIST = ['全栈开发', '跨端与系统', 'AI 自动化', '嵌入式硬件', 'Vibe Coding'];
+const WORD_LIST = ['全栈开发', '跨端与系统', 'AI 自动化', '嵌入式硬件'];
 
 const NAV_ITEMS = [
   { href: '/#projects', label: '作品' },
@@ -23,7 +23,7 @@ export default function Navbar() {
   useEffect(() => {
     // Check reduced motion preference
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setTypeText(WORD_LIST[0]);
+      setCharIdx(WORD_LIST[0].length);
       return;
     }
 
@@ -74,7 +74,7 @@ export default function Navbar() {
     <nav className="sticky top-0 z-50 backdrop-blur-2xl border-b border-white/[0.06] rounded-none"
       style={{ background: 'rgba(10, 10, 15, 0.78)' }}
     >
-      <div className="mx-auto flex h-12 max-w-5xl items-center justify-between px-6">
+      <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-6">
         {/* Left */}
         <div className="flex items-center gap-3">
           <Link
@@ -83,7 +83,7 @@ export default function Navbar() {
           >
             Keyou Web
           </Link>
-          <span className="hidden font-mono text-[12px] text-dim/60 sm:inline-block min-w-[80px]">
+          <span className="hidden font-mono text-[12px] text-dim sm:inline-block min-w-[80px]">
             {typeText}
             <span className="inline-block w-[1px] h-[13px] bg-accent/70 ml-0.5 align-[-2px] animate-blink" />
           </span>
@@ -95,7 +95,7 @@ export default function Navbar() {
             <li key={item.href}>
               <Link
                 href={item.href}
-                className="font-sans text-[13px] text-muted/80 no-underline transition-colors duration-200 hover:text-foreground"
+                className="font-sans text-[13px] text-muted no-underline transition-colors duration-200 hover:text-foreground"
               >
                 {item.label}
               </Link>
@@ -105,9 +105,12 @@ export default function Navbar() {
 
         {/* Hamburger — mobile */}
         <button
-          className="flex flex-col gap-[5px] bg-transparent border-none cursor-pointer p-1 sm:hidden"
+          className="flex flex-col gap-[5px] bg-transparent border-none cursor-pointer h-11 w-11 items-center justify-center -mr-3 sm:hidden"
           onClick={() => setMenuOpen((v) => !v)}
-          aria-label="Toggle menu"
+          type="button"
+          aria-label={menuOpen ? '收起菜单' : '展开菜单'}
+          aria-expanded={menuOpen}
+          aria-controls="mobile-nav"
         >
           <span
             className={`block w-5 h-[1.5px] bg-foreground transition-transform duration-200 ${
@@ -129,6 +132,7 @@ export default function Navbar() {
 
       {/* Mobile menu */}
       <div
+        id="mobile-nav"
         className={`flex-col gap-0 border-t border-white/[0.06] px-6 pb-3 pt-1 sm:hidden ${
           menuOpen ? 'flex' : 'hidden'
         }`}
@@ -137,7 +141,7 @@ export default function Navbar() {
           <Link
             key={item.href}
             href={item.href}
-            className="font-sans text-[14px] text-muted/80 no-underline py-3 border-b border-white/[0.04] last:border-b-0 hover:text-foreground transition-colors"
+            className="font-sans text-[14px] text-muted no-underline py-3 border-b border-white/[0.04] last:border-b-0 hover:text-foreground transition-colors"
             onClick={closeMenu}
           >
             {item.label}

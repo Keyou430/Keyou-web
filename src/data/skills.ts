@@ -9,7 +9,8 @@ export interface SkillItem {
 export interface SkillGroup {
   id: string;
   title: string;
-  enTitle: string;
+  summary: string;
+  projectId: string;
   items: SkillItem[];
 }
 
@@ -17,7 +18,8 @@ export const skillGroups: SkillGroup[] = [
   {
     id: 'fullstack-web',
     title: '全栈与 Web 开发',
-    enTitle: 'Full-Stack & Web',
+    summary: 'TypeScript、Vue、React、FastAPI',
+    projectId: 'fire-service',
     items: [
       {
         name: 'TypeScript',
@@ -69,7 +71,8 @@ export const skillGroups: SkillGroup[] = [
   {
     id: 'desktop-mobile-systems',
     title: '跨端客户端与系统开发',
-    enTitle: 'Desktop, Mobile & Systems',
+    summary: 'Go、Rust、Tauri、Kotlin',
+    projectId: 'chaindesk',
     items: [
       {
         name: 'Electron',
@@ -96,7 +99,8 @@ export const skillGroups: SkillGroup[] = [
   {
     id: 'ai-automation',
     title: 'AI 应用与工程自动化',
-    enTitle: 'AI & Automation',
+    summary: '大模型应用、知识库检索、工作流自动化',
+    projectId: 'video-remix-ai-assistant',
     items: [
       {
         name: 'Vibe Coding',
@@ -153,7 +157,8 @@ export const skillGroups: SkillGroup[] = [
   {
     id: 'embedded-hardware',
     title: '嵌入式与硬件工程',
-    enTitle: 'Embedded & Hardware',
+    summary: 'C、STM32、原理图设计与电路调试',
+    projectId: 'smart-desk-lamp',
     items: [
       {
         name: 'C 语言',
