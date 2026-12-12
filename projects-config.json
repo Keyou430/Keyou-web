@@ -198,35 +198,6 @@
       "sourcePath": null
     },
     {
-      "id": "ai-social-aggregator",
-      "name": "AI 社交媒体聚合与播客生成器",
-      "description": "把多个平台的动态按话题整理成摘要，生成播客文稿，再合成为可收听的音频。",
-      "longDescription": "一个端到端的 AI 自动化内容生产系统，解决社交媒体信息过载问题。系统通过 Telethon 等工具自动抓取多个社交平台的内容，利用大语言模型进行语义分析、主题聚合和内容摘要。\n\n核心创新在于将聚合后的内容自动转化为播客脚本：LLM 根据热点话题的关联性和重要性进行排序，生成自然流畅的播报文案，再通过 TTS 引擎合成为音频文件，实现从原始社交数据到可分发音频内容的全自动流水线。\n\n整个系统采用模块化设计，数据采集、内容分析、脚本生成、音频合成各环节可独立扩展和替换。",
-      "category": "AI 自动化",
-      "period": "2026.05",
-      "role": "独立开发",
-      "platform": "Python 自动化流水线",
-      "techStack": [
-        "Python",
-        "Telethon",
-        "LLM API",
-        "TTS",
-        "自动化脚本"
-      ],
-      "status": "deployed",
-      "projectStatus": "completed",
-      "highlights": [
-        "多平台社交媒体内容自动抓取与解析",
-        "LLM 驱动的语义聚合与热点话题提取",
-        "自动将聚合内容转化为播客脚本",
-        "TTS 引擎自动合成音频",
-        "全链路自动化，从数据采集到内容分发"
-      ],
-      "githubUrl": null,
-      "demoUrl": null,
-      "sourcePath": null
-    },
-    {
       "id": "worldquant-alpha-optimization",
       "name": "WorldQuant BRAIN Alpha 因子优化研究",
       "description": "组合不同的量化因子，在同一套回测流程里比较信号质量和风险调整后的表现。",

@@ -32,7 +32,6 @@ export const skillGroups: SkillGroup[] = [
         projectIds: [
           'fire-service',
           'personal-knowledge-base',
-          'ai-social-aggregator',
           'worldquant-alpha-optimization',
         ],
       },
@@ -124,7 +123,6 @@ export const skillGroups: SkillGroup[] = [
         projectIds: [
           'video-remix-ai-assistant',
           'personal-knowledge-base',
-          'ai-social-aggregator',
         ],
       },
       {
@@ -136,11 +134,6 @@ export const skillGroups: SkillGroup[] = [
         name: '飞书 SDK / Webhook',
         level: '熟练',
         projectIds: ['feishu-maintenance-system'],
-      },
-      {
-        name: 'Telethon / TTS 自动化',
-        level: '了解',
-        projectIds: ['ai-social-aggregator'],
       },
       {
         name: 'Pandas / NumPy',
